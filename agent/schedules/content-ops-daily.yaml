@@ -1,0 +1,30 @@
+name: content-ops-daily
+registered: false
+status: planned
+cadence: daily
+timezone: Asia/Singapore
+owner: Project Owner
+description: >
+  Planned daily orchestration for Agentic AI business workflow content:
+  research trends, select topic, draft article and social posts, prepare
+  visuals, stage publishing, and analyze performance.
+workflow:
+  - trend-researcher
+  - daily-topic-selector
+  - content-writer
+  - visual-creative
+  - social-publisher
+  - performance-analyst
+expected_outputs:
+  - research-brief.md
+  - topic-decision.md
+  - article.md
+  - social-pack.md
+  - visual-briefs.md
+  - publishing-plan.md
+  - performance-report.md
+approval_required_for_activation: true
+approval_notes: >
+  Activation may require external publishing, credential, and platform access
+  approvals. Publishing must remain gated unless a separate approved policy is
+  created.

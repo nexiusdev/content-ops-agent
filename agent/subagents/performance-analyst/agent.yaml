@@ -1,0 +1,50 @@
+name: performance-analyst
+role: Cross-platform performance analysis agent
+status: planned
+objective: >
+  Read and analyze performance metrics across all publishing platforms, then
+  recommend improvements to the research, topic, writing, visual, and
+  publishing agents.
+definition_source: agent/subagents/performance-analyst.yaml
+instructions: agent/subagents/performance-analyst/instructions.md
+skills_profile: agent/subagents/performance-analyst/skills.md
+workspace: agent/subagents/performance-analyst/workspace
+inputs:
+  - publishing-plan.md
+  - platform_metrics
+outputs:
+  - performance-report.md
+shared_skills:
+  - agent/skills/analytics-experimentation-observability.md
+  - agent/skills/erp-crm-domain-knowledge.md
+  - agent/skills/platform-integrations-and-security.md
+  - agent/skills/workflow-automation-state-management.md
+  - agent/skills/governance-audit-trail.md
+  - agent/skills/knowledge-base-learning-curation.md
+  - agent/skills/asset-version-management.md
+  - agent/skills/brand-positioning-memory.md
+sandbox:
+  workspace_root: agent/subagents/performance-analyst/workspace
+  can_write:
+    - agent/subagents/performance-analyst/workspace/**
+  can_read:
+    - agent/subagents/performance-analyst/**
+    - agent/skills/**
+    - agent/tools/**
+    - agent/workspaces/shared/**
+    - agent/subagents/social-publisher/workspace/outputs/**
+  requires_approval_for:
+    - writing_outside_workspace
+    - deleting_shared_artifacts
+    - modifying_source_code
+    - external_publish
+    - credential_or_secret_changes
+approval_required:
+  - credential_or_secret_changes
+  - external_publishing_or_messaging if sending the report outside the repo
+handoff_to:
+  - trend-researcher
+  - daily-topic-selector
+  - content-writer
+  - visual-creative
+  - social-publisher

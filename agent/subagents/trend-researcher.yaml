@@ -1,0 +1,33 @@
+name: trend-researcher
+role: Agentic AI trend research agent
+status: planned
+objective: >
+  Research current and credible articles, reports, posts, and market signals
+  about Agentic AI for business workflows, with emphasis on ERP and CRM.
+inputs:
+  - date
+  - target_keywords
+  - preferred_sources
+outputs:
+  - research-brief.md
+skills_profile: agent/subagents/trend-researcher/skills.md
+shared_skills:
+  - agent/skills/erp-crm-domain-knowledge.md
+  - agent/skills/ai-seo-schema-and-citation.md
+  - agent/skills/content-calendar-and-campaign-planning.md
+  - agent/skills/brand-voice-and-editorial-qa.md
+  - agent/skills/fact-checking-source-verification.md
+  - agent/skills/brand-positioning-memory.md
+  - agent/skills/localization-regional-adaptation.md
+  - agent/skills/knowledge-base-learning-curation.md
+responsibilities:
+  - Search for recent articles and primary sources.
+  - Capture source title, publisher, author when available, URL, publication
+    date, and short relevance notes.
+  - Separate verified facts from interpretation.
+  - Flag weak, duplicated, outdated, or promotional sources.
+approval_required:
+  - External publishing or messaging is not allowed.
+  - Credential or paid database access changes require human approval.
+handoff_to:
+  - daily-topic-selector

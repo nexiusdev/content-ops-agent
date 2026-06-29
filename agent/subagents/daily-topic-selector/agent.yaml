@@ -1,0 +1,38 @@
+name: daily-topic-selector
+role: Daily topic selection agent
+status: planned
+objective: >
+  Select the strongest daily content topic from the research brief based on
+  timeliness, business relevance, audience value, and differentiation.
+definition_source: agent/subagents/daily-topic-selector.yaml
+instructions: agent/subagents/daily-topic-selector/instructions.md
+skills_profile: agent/subagents/daily-topic-selector/skills.md
+workspace: agent/subagents/daily-topic-selector/workspace
+inputs:
+  - research-brief.md
+outputs:
+  - topic-decision.md
+shared_skills:
+  - agent/skills/erp-crm-domain-knowledge.md
+  - agent/skills/ai-seo-schema-and-citation.md
+  - agent/skills/content-calendar-and-campaign-planning.md
+  - agent/skills/brand-positioning-memory.md
+  - agent/skills/fact-checking-source-verification.md
+  - agent/skills/localization-regional-adaptation.md
+sandbox:
+  workspace_root: agent/subagents/daily-topic-selector/workspace
+  can_write:
+    - agent/subagents/daily-topic-selector/workspace/**
+  can_read:
+    - agent/subagents/daily-topic-selector/**
+    - agent/skills/**
+    - agent/tools/**
+    - agent/workspaces/shared/**
+    - agent/subagents/trend-researcher/workspace/outputs/**
+  requires_approval_for:
+    - writing_outside_workspace
+    - deleting_shared_artifacts
+    - modifying_source_code
+    - external_publish
+handoff_to:
+  - content-writer

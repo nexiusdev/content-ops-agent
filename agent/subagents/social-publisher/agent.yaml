@@ -1,0 +1,54 @@
+name: social-publisher
+role: Social publishing and distribution agent
+status: planned
+objective: >
+  Prepare platform-ready posts for Facebook, Instagram, TikTok, X, LinkedIn,
+  and the selected blog or CMS, then publish only after approval.
+definition_source: agent/subagents/social-publisher.yaml
+instructions: agent/subagents/social-publisher/instructions.md
+skills_profile: agent/subagents/social-publisher/skills.md
+workspace: agent/subagents/social-publisher/workspace
+inputs:
+  - article.md
+  - social-pack.md
+  - visual-briefs.md
+  - image-assets
+outputs:
+  - publishing-plan.md
+shared_skills:
+  - agent/skills/workflow-automation-state-management.md
+  - agent/skills/cms-publishing-and-content-modeling.md
+  - agent/skills/platform-integrations-and-security.md
+  - agent/skills/analytics-experimentation-observability.md
+  - agent/skills/human-approval-workflow.md
+  - agent/skills/legal-compliance-policy-review.md
+  - agent/skills/governance-audit-trail.md
+  - agent/skills/asset-version-management.md
+  - agent/skills/community-engagement.md
+  - agent/skills/crisis-reputation-response.md
+  - agent/skills/platform-image-size-memory.md
+  - agent/skills/brand-asset-memory.md
+  - agent/skills/instagram-offline-scheduling-prep.md
+sandbox:
+  workspace_root: agent/subagents/social-publisher/workspace
+  can_write:
+    - agent/subagents/social-publisher/workspace/**
+  can_read:
+    - agent/subagents/social-publisher/**
+    - agent/skills/**
+    - agent/tools/**
+    - agent/workspaces/shared/**
+    - agent/subagents/content-writer/workspace/outputs/**
+    - agent/subagents/visual-creative/workspace/outputs/**
+  requires_approval_for:
+    - writing_outside_workspace
+    - deleting_shared_artifacts
+    - modifying_source_code
+    - external_publish
+    - credential_or_secret_changes
+    - scheduler_activation
+approval_required:
+  - external_publishing_or_messaging
+  - credential_or_secret_changes
+handoff_to:
+  - performance-analyst

@@ -1,0 +1,15 @@
+approval_id:
+cycle_id:
+gate:
+requested_action:
+artifact:
+artifact_version:
+platform:
+account:
+approver:
+requested_at:
+approved_at:
+expires_at:
+conditions:
+status: needed
+notes:

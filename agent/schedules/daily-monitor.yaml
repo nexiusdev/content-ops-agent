@@ -1,0 +1,9 @@
+name: daily-monitor
+registered: false
+status: placeholder
+cadence: TODO
+owner: TODO
+description: >
+  Placeholder for a future daily monitor. No recurring job, cron task, CI
+  workflow, or automation is currently registered.
+approval_required_for_activation: true

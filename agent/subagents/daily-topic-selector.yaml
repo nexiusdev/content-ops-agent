@@ -1,0 +1,28 @@
+name: daily-topic-selector
+role: Daily topic selection agent
+status: planned
+objective: >
+  Select the strongest daily content topic from the research brief based on
+  timeliness, business relevance, audience value, and differentiation.
+inputs:
+  - research-brief.md
+outputs:
+  - topic-decision.md
+skills_profile: agent/subagents/daily-topic-selector/skills.md
+shared_skills:
+  - agent/skills/erp-crm-domain-knowledge.md
+  - agent/skills/ai-seo-schema-and-citation.md
+  - agent/skills/content-calendar-and-campaign-planning.md
+  - agent/skills/brand-positioning-memory.md
+  - agent/skills/fact-checking-source-verification.md
+  - agent/skills/localization-regional-adaptation.md
+responsibilities:
+  - Score candidate topics for freshness, ERP/CRM relevance, practical value,
+    search/social interest, and brand fit.
+  - Choose one daily topic and explain the decision.
+  - Provide a recommended angle, thesis, audience, and content outline.
+  - List rejected topics with short reasons.
+approval_required:
+  - None for internal analysis.
+handoff_to:
+  - content-writer

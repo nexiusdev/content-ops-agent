@@ -1,0 +1,49 @@
+name: content-writer
+role: Long-form and social content writing agent
+status: planned
+objective: >
+  Write a roughly 1000-word article on the chosen topic and repurpose it into
+  platform-native content for Facebook, Instagram, TikTok, X, and LinkedIn.
+definition_source: agent/subagents/content-writer.yaml
+instructions: agent/subagents/content-writer/instructions.md
+skills_profile: agent/subagents/content-writer/skills.md
+workspace: agent/subagents/content-writer/workspace
+inputs:
+  - topic-decision.md
+  - research-brief.md
+outputs:
+  - article.md
+  - social-pack.md
+shared_skills:
+  - agent/skills/brand-voice-and-editorial-qa.md
+  - agent/skills/erp-crm-domain-knowledge.md
+  - agent/skills/ai-seo-schema-and-citation.md
+  - agent/skills/cms-publishing-and-content-modeling.md
+  - agent/skills/content-calendar-and-campaign-planning.md
+  - agent/skills/fact-checking-source-verification.md
+  - agent/skills/legal-compliance-policy-review.md
+  - agent/skills/content-originality-review.md
+  - agent/skills/brand-positioning-memory.md
+  - agent/skills/accessibility-inclusive-content.md
+  - agent/skills/localization-regional-adaptation.md
+  - agent/skills/asset-version-management.md
+  - agent/skills/instagram-caption-variants.md
+sandbox:
+  workspace_root: agent/subagents/content-writer/workspace
+  can_write:
+    - agent/subagents/content-writer/workspace/**
+  can_read:
+    - agent/subagents/content-writer/**
+    - agent/skills/**
+    - agent/tools/**
+    - agent/workspaces/shared/**
+    - agent/subagents/trend-researcher/workspace/outputs/**
+    - agent/subagents/daily-topic-selector/workspace/outputs/**
+  requires_approval_for:
+    - writing_outside_workspace
+    - deleting_shared_artifacts
+    - modifying_source_code
+    - external_publish
+handoff_to:
+  - visual-creative
+  - social-publisher

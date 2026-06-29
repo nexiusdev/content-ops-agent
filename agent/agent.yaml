@@ -1,0 +1,25 @@
+name: content-ops-agent
+purpose: >
+  Orchestrate a supervised multi-agent content operations workflow for
+  researching Agentic AI business workflow trends, selecting daily topics,
+  drafting long-form and social content, generating visual briefs, preparing
+  posts, and learning from channel performance.
+owner: Project Owner
+primary_agent: Codex
+project_type: content-ops-agent-orchestration
+repository_path: "TODO: absolute path to this workspace"
+autonomy_level: supervised
+default_model_policy:
+  prefer: capable coding model
+  allow_model_switching: true
+  notes: Use the best available model for code inspection, documentation, and verification tasks.
+allowed_surfaces:
+  - filesystem
+  - local_shell
+  - git
+  - browser_when_needed
+evidence_required: true
+approval_policy:
+  source: agent/approvals/human-gates.yaml
+  default: ask_before_risky_or_external_actions
+created_at: 2026-06-18

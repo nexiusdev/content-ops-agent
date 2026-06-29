@@ -1,0 +1,54 @@
+approval_gates:
+  production_deployment:
+    requires_human_approval: true
+    examples:
+      - Deploying to production.
+      - Promoting staging artifacts to production.
+      - Changing production environment settings.
+
+  external_publishing_or_messaging:
+    requires_human_approval: true
+    examples:
+      - Posting publicly.
+      - Sending customer, partner, or vendor messages.
+      - Publishing release notes or announcements.
+
+  credential_or_secret_changes:
+    requires_human_approval: true
+    examples:
+      - Creating, rotating, deleting, or exposing API keys.
+      - Changing tokens, passwords, OAuth apps, or access policies.
+      - Editing secret stores or environment variables.
+
+  destructive_file_or_data_operations:
+    requires_human_approval: true
+    examples:
+      - Deleting files, databases, buckets, indexes, or records.
+      - Running irreversible migrations.
+      - Rewriting shared history or force pushing.
+
+  customer_facing_behavior_changes:
+    requires_human_approval: true
+    examples:
+      - Changing production user flows.
+      - Modifying billing, onboarding, authentication, or notifications.
+      - Releasing changes that affect customer-visible content.
+
+  financial_trading_or_payment_actions:
+    requires_human_approval: true
+    examples:
+      - Initiating payments, refunds, trades, or transfers.
+      - Changing pricing, billing plans, or payment settings.
+      - Interacting with financial accounts.
+
+  dependency_upgrades_with_security_or_breaking_change_risk:
+    requires_human_approval: true
+    examples:
+      - Major version upgrades.
+      - Security-sensitive authentication, crypto, payment, or networking dependencies.
+      - Upgrades with known breaking changes.
+
+default_policy:
+  when_uncertain: ask_for_human_approval
+  record_decisions_in: agent/runs/
+  approval_records_dir: agent/approvals/records/

@@ -1,0 +1,44 @@
+name: trend-researcher
+role: Agentic AI trend research agent
+status: planned
+objective: >
+  Research current and credible articles, reports, posts, and market signals
+  about Agentic AI for business workflows, with emphasis on ERP and CRM.
+definition_source: agent/subagents/trend-researcher.yaml
+instructions: agent/subagents/trend-researcher/instructions.md
+skills_profile: agent/subagents/trend-researcher/skills.md
+workspace: agent/subagents/trend-researcher/workspace
+inputs:
+  - date
+  - target_keywords
+  - preferred_sources
+outputs:
+  - research-brief.md
+shared_skills:
+  - agent/skills/erp-crm-domain-knowledge.md
+  - agent/skills/ai-seo-schema-and-citation.md
+  - agent/skills/content-calendar-and-campaign-planning.md
+  - agent/skills/brand-voice-and-editorial-qa.md
+  - agent/skills/fact-checking-source-verification.md
+  - agent/skills/brand-positioning-memory.md
+  - agent/skills/localization-regional-adaptation.md
+  - agent/skills/knowledge-base-learning-curation.md
+  - agent/skills/last30days-trend-research.md
+  - agent/skills/instagram-brand-competitor-strategy.md
+sandbox:
+  workspace_root: agent/subagents/trend-researcher/workspace
+  can_write:
+    - agent/subagents/trend-researcher/workspace/**
+  can_read:
+    - agent/subagents/trend-researcher/**
+    - agent/skills/**
+    - agent/tools/**
+    - agent/workspaces/shared/**
+  requires_approval_for:
+    - writing_outside_workspace
+    - deleting_shared_artifacts
+    - modifying_source_code
+    - external_publish
+    - credential_or_secret_changes
+handoff_to:
+  - daily-topic-selector
